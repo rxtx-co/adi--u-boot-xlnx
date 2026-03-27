@@ -316,7 +316,7 @@
 				"saveenv; " \
 			"fi; " \
 		"fi; \0" \
-	"adi_loadvals=fdt addr ${fit_load_address} && fdt get value fdt_choosen /configurations/${fit_config}/ fdt && " \
+	"adi_loadvals=fdt addr ${devicetree_load_address} && fdt get value fdt_choosen /configurations/${fit_config}/ fdt && " \
 		"fdt get addr fdtaddr /images/${fdt_choosen} data && fdt addr ${fdtaddr}; "\
 		"fdt get value model / model; " \
 		"run adi_loadvals_pluto; " \
@@ -372,6 +372,8 @@
 			"load mmc 0 ${fit_load_address} ${kernel_image} && " \
 			"load mmc 0 ${devicetree_load_address} ${devicetree_image} && " \
 			"load mmc 0 ${ramdisk_load_address} ${ramdisk_image} && " \
+			"run adi_loadvals && " \
+			"setenv bootargs console=ttyPS0,115200 maxcpus=${maxcpus} rootfstype=ramfs root=/dev/ram0 rw earlyprintk uboot=\"${uboot-version}\" uio_pdrv_genirq.of_id=\"generic-uio\" && " \
 			"bootm ${fit_load_address} ${ramdisk_load_address} ${devicetree_load_address}; " \
 		"fi\0" \
 	"usbboot=if usb start; then " \
